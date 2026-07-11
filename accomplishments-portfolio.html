@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Johanna Bananita - Accomplishments & Activities</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Notion-inspired warm neutral palette */
+      --color-bg: #ffffff;
+      --color-bg-alt: #f6f5f4;
+      --color-text: rgba(0,0,0,0.95);
+      --color-text-secondary: #615d59;
+      --color-text-muted: #a39e98;
+      --color-accent: #0075de;
+      --color-accent-hover: #097fe8;
+      --color-border: rgba(0,0,0,0.1);
+      --color-card-shadow: rgba(0,0,0,0.04) 0px 4px 18px, rgba(0,0,0,0.027) 0px 2.025px 7.85px, rgba(0,0,0,0.02) 0px 0.8px 2.93px, rgba(0,0,0,0.01) 0px 0.175px 1.04px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -2.125px;
+      margin-bottom: 24px;
+    }
+
+    .hero .subtitle {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      letter-spacing: -0.125px;
+      margin-bottom: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 64px;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      transform: scale(1.02);
+    }
+
+    .btn-secondary {
+      background: rgba(0,0,0,0.05);
+      color: var(--color-text);
+    }
+
+    .btn-secondary:hover {
+      transform: scale(1.02);
+    }
+
+    /* Section Styles */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background: var(--color-bg-alt);
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.625px;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    /* Card Styles */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--color-card-shadow);
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: rgba(0,0,0,0.05) 0px 6px 24px, rgba(0,0,0,0.03) 0px 2px 8px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .card-date {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      background: rgba(0,0,0,0.03);
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--color-text-secondary);
+      font-size: 16px;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.125px;
+      background: #f2f9ff;
+      color: var(--color-accent-hover);
+    }
+
+    /* Timeline Style */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(0,0,0,0.1);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 6px;
+      width: 20px;
+      height: 20px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      border: 4px solid white;
+    }
+
+    .timeline-content h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.24px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-content .date {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-card {
+      padding: 32px;
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 60px 0;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1.5px;
+      }
+
+      .section-title {
+        font-size: 26px;
+        letter-spacing: -0.625px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 12px;
+      }
+
+      .timeline-item {
+        padding-left: 40px;
+      }
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Johanna Bananita</h1>
+      <p class="subtitle">Productivity engineer • Creative problem solver • Continuous learner</p>
+      <div class="cta-group">
+        <a href="#accomplishments" class="btn btn-primary">View Accomplishments</a>
+        <a href="#activities" class="btn btn-secondary">Recent Activities</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="card" style="max-width: 700px; margin: 0 auto;">
+        <p>I'm passionate about building tools that help people work better and think clearer. My focus spans productivity workflows, AI-assisted creativity, and making complex systems accessible to everyone.</p>
+        <p style="margin-top: 16px;">This site tracks what I've accomplished and what I'm working on — because progress is worth celebrating.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accomplishments Section -->
+  <section class="section section-alt" id="accomplishments">
+    <div class="container">
+      <h2 class="section-title">Accomplishments</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>Led Hermes Agent Skill Development</h3>
+            <p class="date">Q2 2026</p>
+            <p>Spearheaded the creation and documentation of reusable automation skills, streamlining 50+ agent workflows and reducing setup time by 70%.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>Created Productivity Integration Framework</h3>
+            <p class="date">Q1 2026</p>
+            <p>Built unified APIs connecting Apple Reminders, Notion, and Obsidian for seamless task management across platforms.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>Launched Creative Automation Projects</h3>
+            <p class="date">Q4 2025</p>
+            <p>Developed automation for design systems, infographics, and presentation generation using Claude, ComfyUI, and other AI tools.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notable Projects -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Notable Projects</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Smart Home Automation</h3>
+            <span class="card-date">2026</span>
+          </div>
+          <p>Built voice-controlled lighting and presence-aware systems using Philips Hue API integration, reducing manual adjustments by 90%.</p>
+          <div class="card-tags">
+            <span class="tag">IoT</span>
+            <span class="tag">Automation</span>
+            <span class="tag">API</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Multi-Agent Orchestration</h3>
+            <span class="card-date">2026</span>
+          </div>
+          <p>Designed workflows for coordinating Claude Code, OpenCode, and Codex agents to distribute complex coding tasks efficiently.</p>
+          <div class="card-tags">
+            <span class="tag">AI</span>
+            <span class="tag">Workflow</span>
+            <span class="tag">Code</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Data Visualization Suite</h3>
+            <span class="card-date">2025</span>
+          </div>
+          <p>Created interactive dashboards for YouTube analytics, market research, and personal productivity metrics using modern web technologies.</p>
+          <div class="card-tags">
+            <span class="tag">Data</span>
+            <span class="tag">Visualization</span>
+            <span class="tag">Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Activities -->
+  <section class="section section-alt" id="activities">
+    <div class="container">
+      <h2 class="section-title">Recent Activities</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Exploring LLM Evaluation Frameworks</h3>
+            <span class="card-date">This Week</span>
+          </div>
+          <p>Deep-diving into lm-eval-harness and custom benchmark design for measuring model performance on domain-specific tasks.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Building Design System Reference</h3>
+            <span class="card-date">Ongoing</span>
+          </div>
+          <p>Creating a catalog of 54+ real-world design systems (Stripe, Vercel, Linear) for rapid prototyping and consistent UI generation.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Research on AI Agent Architectures</h3>
+            <span class="card-date">Monthly</span>
+          </div>
+          <p>Following latest developments in autonomous agent frameworks and multi-agent coordination patterns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">By the Numbers</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Skills Created</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Tools Integrated</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2025</div>
+          <div class="stat-label">Journey Started</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Last updated: July 2026 • This site is a living document of progress</p>
+    </div>
+  </footer>
+</body>
+</html>
